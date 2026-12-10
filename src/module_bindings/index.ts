@@ -37,6 +37,7 @@ import {
 import ApplyThemeReducer from "./apply_theme_reducer";
 import ReadyUpReducer from "./ready_up_reducer";
 import ResetThemeReducer from "./reset_theme_reducer";
+import SaveListeningSnapshotReducer from "./save_listening_snapshot_reducer";
 import SetCursorNameReducer from "./set_cursor_name_reducer";
 import SetListeningReducer from "./set_listening_reducer";
 import StartHotPotatoReducer from "./start_hot_potato_reducer";
@@ -48,6 +49,7 @@ import UpdateCursorReducer from "./update_cursor_reducer";
 import CursorRow from "./cursor_table";
 import HotPotatoGameRow from "./hot_potato_game_table";
 import ListenerRow from "./listener_table";
+import ListeningSnapshotRow from "./listening_snapshot_table";
 import ReadyPlayerRow from "./ready_player_table";
 import ThemeTokenRow from "./theme_token_table";
 
@@ -88,6 +90,17 @@ const tablesSchema = __schema({
       { name: 'listener_identity_key', constraint: 'unique', columns: ['identity'] },
     ],
   }, ListenerRow),
+  listeningSnapshot: __table({
+    name: 'listening_snapshot',
+    indexes: [
+      { accessor: 'kind', name: 'listening_snapshot_kind_idx_btree', algorithm: 'btree', columns: [
+        'kind',
+      ] },
+    ],
+    constraints: [
+      { name: 'listening_snapshot_kind_key', constraint: 'unique', columns: ['kind'] },
+    ],
+  }, ListeningSnapshotRow),
   readyPlayer: __table({
     name: 'ready_player',
     indexes: [
@@ -117,6 +130,7 @@ const reducersSchema = __reducers(
   __reducerSchema("apply_theme", ApplyThemeReducer),
   __reducerSchema("ready_up", ReadyUpReducer),
   __reducerSchema("reset_theme", ResetThemeReducer),
+  __reducerSchema("save_listening_snapshot", SaveListeningSnapshotReducer),
   __reducerSchema("set_cursor_name", SetCursorNameReducer),
   __reducerSchema("set_listening", SetListeningReducer),
   __reducerSchema("start_hot_potato", StartHotPotatoReducer),

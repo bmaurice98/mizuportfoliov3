@@ -99,9 +99,22 @@ const listener = table(
   },
 );
 
+// Last good Heavy Rotation payloads (one row per API endpoint), so the site
+// keeps showing listening data when the music service can't be reached.
+// Public = readable over HTTP SQL; only LISTENING_WRITERS may write.
+const listeningSnapshot = table(
+  { name: "listening_snapshot", public: true },
+  {
+    kind: t.string().primaryKey(), // "stats" | "log" | "recommend"
+    json: t.string(),
+    savedAt: t.timestamp(),
+  },
+);
+
 const spacetimedb = schema({
   cursor,
   listener,
+  listeningSnapshot,
   sweep,
   hotPotatoGame,
   explosionJob,
@@ -609,3 +622,31 @@ export const resetTheme = spacetimedb.reducer((ctx) => {
     ctx.db.themeToken.token.delete(row.token);
   }
 });
+
+// ---------- Heavy Rotation snapshots ----------
+// Identity (hex) of the Next.js server, which writes over the HTTP API with
+// its own token (SPACETIMEDB_WRITER_TOKEN). Identities are public, not secret.
+const LISTENING_WRITERS = new Set<string>([
+  "c200d2e3729c8861c064a370ec15a109e193a1bef7922b3884a8253dd0f0b326", // Next.js server (SPACETIMEDB_WRITER_TOKEN)
+]);
+const SNAPSHOT_KINDS = new Set(["stats", "log", "recommend"]);
+const MAX_SNAPSHOT_BYTES = 256 * 1024;
+
+export const saveListeningSnapshot = spacetimedb.reducer(
+  { kind: t.string(), json: t.string() },
+  (ctx, { kind, json }) => {
+    if (!LISTENING_WRITERS.has(ctx.sender.toHexString())) {
+      throw new SenderError("Not allowed.");
+    }
+    if (!SNAPSHOT_KINDS.has(kind)) throw new SenderError("Unknown snapshot.");
+    if (json.length > MAX_SNAPSHOT_BYTES) throw new SenderError("Snapshot too large.");
+    try {
+      JSON.parse(json);
+    } catch {
+      throw new SenderError("Snapshot is not JSON.");
+    }
+    const row = { kind, json, savedAt: ctx.timestamp };
+    if (ctx.db.listeningSnapshot.kind.find(kind)) ctx.db.listeningSnapshot.kind.update(row);
+    else ctx.db.listeningSnapshot.insert(row);
+  },
+);

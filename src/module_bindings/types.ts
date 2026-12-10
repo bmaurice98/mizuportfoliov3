@@ -51,6 +51,13 @@ export const Listener = __t.object("Listener", {
 });
 export type Listener = __Infer<typeof Listener>;
 
+export const ListeningSnapshot = __t.object("ListeningSnapshot", {
+  kind: __t.string(),
+  json: __t.string(),
+  savedAt: __t.timestamp(),
+});
+export type ListeningSnapshot = __Infer<typeof ListeningSnapshot>;
+
 export const LobbyJob = __t.object("LobbyJob", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),

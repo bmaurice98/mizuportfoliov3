@@ -58,7 +58,22 @@ const ENDPOINT: Record<ListeningView, string> = {
 const plays = (n: number) => `${n.toLocaleString("en-US")} ${n === 1 ? "play" : "plays"}`;
 const compact = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });
 
-const SOURCE_LABEL = { lastfm: "Last.fm", spotify: "Spotify", none: "" } as const;
+const SOURCE_LABEL = { lastfm: "Last.fm", listenbrainz: "ListenBrainz", spotify: "Spotify", none: "" } as const;
+
+/** " · saved Dec 3" when the API served a stored copy (music service offline). */
+function Saved({ at }: { at?: string }) {
+  if (!at) return null;
+  const date = new Date(at);
+  const label = date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  return (
+    <>
+      {" · "}
+      <time dateTime={at} title="The music service is unreachable, so this is the last saved copy.">
+        saved {label}
+      </time>
+    </>
+  );
+}
 
 export function ListeningWidget({ view }: { view: ListeningView }) {
   if (view === "daily-log" || view === "genres") return <LogWidget view={view} />;
@@ -72,7 +87,7 @@ function Frame({
   children,
   credit,
 }: {
-  data: { source: ListeningData["source"]; notice?: string } | null | undefined;
+  data: { source: ListeningData["source"]; notice?: string; savedAt?: string } | null | undefined;
   children: ReactNode;
   credit?: ReactNode;
 }) {
@@ -84,7 +99,12 @@ function Frame({
         <p className="rs-note rs-listen-note">{data?.notice ?? "Couldn't load listening stats."}</p>
       )}
       {children}
-      {connected && credit && <p className="rs-listen-source">{credit}</p>}
+      {connected && credit && (
+        <p className="rs-listen-source">
+          {credit}
+          <Saved at={data.savedAt} />
+        </p>
+      )}
     </div>
   );
 }
@@ -117,6 +137,7 @@ function StatsWidget({ view }: { view: ListeningView }) {
           ) : (
             SOURCE_LABEL[data.source]
           )}
+          <Saved at={data.savedAt} />
         </p>
       )}
     </div>
@@ -258,7 +279,7 @@ function LogWidget({ view }: { view: "daily-log" | "genres" }) {
   const data = useEndpoint<ListeningLog>(ENDPOINT[view]);
   const log = data && data.source !== "none" ? data : null;
   return (
-    <Frame data={data} credit={<>Last {log?.days.length ?? 0} days · via Last.fm</>}>
+    <Frame data={data} credit={<>Last {log?.days.length ?? 0} days · via {SOURCE_LABEL[log?.source ?? "none"] || "my scrobbles"}</>}>
       {view === "daily-log" ? <DailyLog log={log} /> : <GenreMix log={log} />}
     </Frame>
   );
@@ -336,7 +357,7 @@ function Day({ day, tz, detailed }: { day: LogDay; tz: string; detailed?: boolea
                     s.title
                   )}
                   {s.loved && (
-                    <span className="rs-loved" title="Loved on Last.fm">
+                    <span className="rs-loved" title="Loved">
                       {" "}♥<span className="sr-only"> loved</span>
                     </span>
                   )}

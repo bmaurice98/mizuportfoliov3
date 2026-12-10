@@ -89,6 +89,11 @@ NEXT_PUBLIC_SPACETIMEDB_DB_NAME=<your-database-name>
 NEXT_PUBLIC_SITE_URL=https://devmizu.tech
 
 # Optional: Heavy Rotation (server-side only, never sent to the browser)
+# ListenBrainz (free; used first when set). Token: listenbrainz.org → Settings → User token
+LISTENBRAINZ_USERNAME=<your-listenbrainz-username>
+LISTENBRAINZ_TOKEN=<your-listenbrainz-user-token>
+LISTENBRAINZ_RANGE=month                  # week | month | quarter | half_yearly | year | all_time
+# Last.fm (its API now requires a Last.fm Pro subscription)
 LASTFM_API_KEY=<your-lastfm-api-key>
 LASTFM_USERNAME=<your-lastfm-username>
 LASTFM_PERIOD=1month                      # 7day | 1month | 3month | 6month | 12month | overall
@@ -98,7 +103,10 @@ SPOTIFY_CLIENT_ID=<your-spotify-client-id>
 SPOTIFY_CLIENT_SECRET=<your-spotify-client-secret>
 # Reserved for the future Spotify stats provider (util/listening/spotify.ts is a stub):
 # SPOTIFY_REFRESH_TOKEN=…
-# LISTENING_PROVIDER=lastfm               # force a provider when several are configured
+# LISTENING_PROVIDER=lastfm               # force a provider: listenbrainz | lastfm | spotify
+# Saves the last good Heavy Rotation data to SpacetimeDB (listening_snapshot) so it
+# survives provider outages. Token of an identity listed in LISTENING_WRITERS (spacetimedb/src/index.ts).
+SPACETIMEDB_WRITER_TOKEN=<writer-identity-token>
 ```
 
 Without a listening provider, Heavy Rotation shows placeholder skeletons and a "not connected yet" note. Add the same variables to your hosting provider's environment for production.
