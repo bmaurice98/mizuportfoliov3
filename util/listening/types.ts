@@ -1,9 +1,9 @@
 /**
  * Shape of the listening stats shown on the Heavy Rotation record.
- * Providers (Last.fm, Spotify, …) map their APIs onto this.
+ * Providers (Last.fm, ListenBrainz, Spotify, …) map their APIs onto this.
  */
 
-export type ListeningSource = "lastfm" | "spotify" | "none";
+export type ListeningSource = "lastfm" | "listenbrainz" | "spotify" | "none";
 
 export type Artwork = { src: string; alt: string } | null;
 
@@ -40,6 +40,8 @@ export type ListeningData = {
   topTracks: RankedItem[];
   stats: ListeningStat[];
   updatedAt: string;
+  /** Set when this is a saved copy (provider unreachable): when it was last live. */
+  savedAt?: string;
   /** Set when no provider is configured or the provider failed. */
   notice?: string;
 };
@@ -84,6 +86,8 @@ export type ListeningLog = {
   /** Genre mix across the window, weighted by plays. */
   genres: GenreSlice[];
   updatedAt: string;
+  /** Set when this is a saved copy (provider unreachable): when it was last live. */
+  savedAt?: string;
   notice?: string;
 };
 
@@ -104,6 +108,8 @@ export type Recommendations = {
   items: Recommendation[];
   seeds: string[];
   updatedAt: string;
+  /** Set when this is a saved copy (provider unreachable): when it was last live. */
+  savedAt?: string;
   notice?: string;
 };
 
