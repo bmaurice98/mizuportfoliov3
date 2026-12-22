@@ -1,14 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Footer from "@/components/footer";
-import { Providers } from "./providers";
-import { CursorLayer } from "./CursorLayer";
-import { NameGate } from "./NameGate";
-import { GameHUD } from "@/components/ui/GameHUD";
-import { LobbyToast } from "@/components/ui/lobbyToast";
-import { ThemeSync } from "@/components/themeSync";
-import { ListeningSync } from "@/components/realtime/listening";
 import { siteConfig } from "@/util/siteConfig";
 
 const geistSans = Geist({
@@ -56,18 +48,9 @@ export default function RootLayout({
         />
       </head>
 
-      <body className="bg-background text-on-background font-body-md text-body-md min-h-screen relative overflow-x-hidden selection:bg-secondary-container selection:text-primary pt-20">
-        <Providers>
-          <NameGate />
-          <ThemeSync />
-          <ListeningSync />
-          <LobbyToast />
-          <CursorLayer />
-          {children}
-          <GameHUD />
-          {/* <Footer /> */}
-        </Providers>
-      </body>
+      {/* Route-specific chrome lives in nested layouts: app/(portfolio) for the
+          portfolio, app/enra for the Enra product page. */}
+      <body className="bg-background min-h-screen antialiased">{children}</body>
     </html>
   );
 }
