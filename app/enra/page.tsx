@@ -6,9 +6,15 @@ import logScreen from "@/public/enra/screens/log.png";
 import journal from "@/public/enra/screens/journal.png";
 import memory from "@/public/enra/screens/memory.png";
 import venue from "@/public/enra/screens/venue.png";
+import wordmark from "@/public/enra/brand/wordmark-afterglow.svg";
+import symbol from "@/public/enra/brand/symbol-afterglow.svg";
+import appIcon from "@/public/enra/brand/icon-afterglow.svg";
+import { Reveal } from "./Reveal";
 
 // Placeholder home for Enra until it has its own domain. Screens are exports
 // of the approved H01–H08 frames in the Enra Figma file (section 219:11598).
+// Logo files are the redrawn Brand System v1.3 masters (Afterglow); the hero
+// uses the Spotlight treatment, as the brand guidelines ask for the website.
 
 const EARLY_ACCESS_HREF =
   "mailto:brandon.maurice@devmizu.tech?subject=Enra%20early%20access";
@@ -85,7 +91,7 @@ const features = [
     body: "Every venue you've been to becomes a pin. Open Enra and see where live music has taken you, with lifetime counts of concerts, artists and venues right under your thumb.",
     points: ["One pin per venue, never per person", "Concerts, artists and venues at a glance"],
     screen: journey,
-    alt: "Enra My Journey screen: a dark map with violet venue pins and a sheet showing 24 concerts, 38 artists and 12 venues.",
+    alt: "Enra My Journey screen: a map of Los Angeles with violet venue pins and a sheet showing 42 concerts, 22 artists and 20 venues.",
   },
   {
     eyebrow: "Log",
@@ -102,8 +108,8 @@ const features = [
     points: ["Year, artist and venue filters", "Photos follow each concert's privacy"],
     screen: journal,
     secondary: memory,
-    alt: "Enra Journal screen listing 2026 shows by month, with stats and a milestones card.",
-    secondaryAlt: "Enra concert memory screen for a show at The Greek Theatre, with a photo, rating and notes.",
+    alt: "Enra Journal screen: 18 shows, 19 artists and 14 venues so far in 2026, a milestones card and shows listed by month.",
+    secondaryAlt: "Enra concert memory for Velvet Meridian with Harbor Ghosts at The Lantern Room, with a rating, photos and notes.",
   },
   {
     eyebrow: "Discover",
@@ -111,8 +117,18 @@ const features = [
     body: "Switch to Discover to see venues with upcoming shows around you. Tap a pin for the venue's lineup and save a show in one tap. Where our listings are incomplete, Enra says so and links to the venue's own calendar.",
     points: ["Venue pins with upcoming show counts", "Save shows straight from the map"],
     screen: venue,
-    alt: "Enra Discover screen with the venue sheet for The Greek Theatre showing two upcoming shows with save buttons.",
+    alt: "Enra Discover screen with the venue sheet for The Lantern Room listing two upcoming shows.",
   },
+];
+
+// Where a concert history ends up without Enra (MVP_PRD.md, "Core problem").
+const scattered = [
+  { label: "Ticket apps", x: 16, y: 14 },
+  { label: "Calendar", x: 80, y: 12 },
+  { label: "Camera roll", x: 90, y: 50 },
+  { label: "Notes app", x: 78, y: 88 },
+  { label: "Venue sites", x: 20, y: 86 },
+  { label: "Memory", x: 9, y: 50 },
 ];
 
 const cities = [
@@ -139,8 +155,8 @@ export default function EnraPage() {
 
       <header className="enra-header">
         <div className="enra-container enra-header-inner">
-          <a href="#top" className="enra-wordmark" aria-label="Enra home">
-            enra
+          <a href="#top" className="enra-logo" aria-label="Enra, top of page">
+            <Image src={wordmark} alt="" width={120} height={37} priority />
           </a>
           <nav aria-label="Primary" className="enra-nav">
             <a href="#features">Features</a>
@@ -156,10 +172,19 @@ export default function EnraPage() {
       <main id="main">
         {/* Hero */}
         <section id="top" className="enra-hero">
+          <div className="enra-spotlight" aria-hidden="true" />
           <div className="enra-map-grid" aria-hidden="true" />
           <div className="enra-container enra-hero-inner">
             <div className="enra-hero-copy enra-rise">
-              <p className="enra-eyebrow">Your life in live music</p>
+              <Image
+                src={wordmark}
+                alt="Enra"
+                width={240}
+                height={74}
+                className="enra-hero-wordmark"
+                priority
+              />
+              <p className="enra-tagline">Your life in live music</p>
               <h1 className="enra-display">
                 Find your next show.
                 <br />
@@ -179,7 +204,7 @@ export default function EnraPage() {
                 </a>
               </div>
               <p className="enra-status">
-                <span className="enra-status-dot" aria-hidden="true" />
+                <span className="enra-pulse enra-pulse-mint" aria-hidden="true" />
                 In development for iOS and Android
               </p>
             </div>
@@ -188,7 +213,7 @@ export default function EnraPage() {
               <div className="enra-glow" aria-hidden="true" />
               <Phone
                 src={discover}
-                alt="Enra Discover screen: a dark city map with venue pins, clusters and an upcoming show listing."
+                alt="Enra Discover screen: a map of Los Angeles with venue pins and the live music in the area."
                 className="enra-phone-back"
               />
               <Phone
@@ -201,18 +226,82 @@ export default function EnraPage() {
           </div>
         </section>
 
+        {/* Why Enra */}
+        <section id="why" className="enra-section enra-why" aria-labelledby="why-title">
+          <div className="enra-container enra-why-inner">
+            <div className="enra-why-copy" data-reveal>
+              <p className="enra-eyebrow">Why Enra</p>
+              <h2 id="why-title" className="enra-h2">
+                Every show has a story. Make sure you remember yours.
+              </h2>
+              <div className="enra-why-body">
+                <p>
+                  The concerts I&apos;ve been to are scattered everywhere:
+                  tickets in one app, dates in a calendar, photos buried in my
+                  camera roll, and the rest only in my head. Finding smaller
+                  local shows meant checking a handful of venue sites that knew
+                  nothing about where I&apos;d already been.
+                </p>
+                <p>
+                  Skiers have Slopes, runners have Strava and climbers have
+                  Kaya: apps that turn every outing into a map and a history
+                  worth looking back on. Live music didn&apos;t have one, so
+                  I&apos;m building it.
+                </p>
+                <p>
+                  Enra keeps every show in one place. Logged in seconds, pinned
+                  on your map, kept with your photos and notes, and private
+                  until you choose to share it.
+                </p>
+              </div>
+              <div className="enra-signature">
+                <Image src={symbol} alt="" width={40} height={40} />
+                <div>
+                  <p className="enra-signature-name">Brandon Maurice</p>
+                  <p className="enra-caption">Enra Founder</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="enra-scatter" data-reveal aria-hidden="true">
+              <svg className="enra-scatter-lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+                {scattered.map((s) => (
+                  <line key={s.label} x1={s.x} y1={s.y} x2="50" y2="50" />
+                ))}
+              </svg>
+              {scattered.map((s) => (
+                <span
+                  key={s.label}
+                  className="enra-scatter-chip"
+                  style={{ left: `${s.x}%`, top: `${s.y}%` }}
+                >
+                  {s.label}
+                </span>
+              ))}
+              <div className="enra-scatter-core">
+                <Image src={appIcon} alt="" width={112} height={112} />
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Pillars */}
         <section className="enra-section" aria-labelledby="pillars-title">
           <div className="enra-container">
-            <div className="enra-section-head">
+            <div className="enra-section-head" data-reveal>
               <p className="enra-eyebrow">One app for every show</p>
               <h2 id="pillars-title" className="enra-h2">
                 Track it, find it, share it, keep it.
               </h2>
             </div>
             <ul className="enra-pillars">
-              {pillars.map((p) => (
-                <li key={p.name} className="enra-card enra-reveal">
+              {pillars.map((p, i) => (
+                <li
+                  key={p.name}
+                  className="enra-card"
+                  data-reveal
+                  style={{ "--reveal-delay": `${i * 90}ms` } as React.CSSProperties}
+                >
                   <span className="enra-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                       {p.icon}
@@ -232,7 +321,8 @@ export default function EnraPage() {
             {features.map((f, i) => (
               <article
                 key={f.eyebrow}
-                className={`enra-feature enra-reveal ${i % 2 ? "enra-feature-flip" : ""}`}
+                className={`enra-feature ${i % 2 ? "enra-feature-flip" : ""}`}
+                data-reveal
               >
                 <div className="enra-feature-copy">
                   <p className="enra-eyebrow">{f.eyebrow}</p>
@@ -254,8 +344,8 @@ export default function EnraPage() {
               </article>
             ))}
             <p className="enra-footnote">
-              Screens are design previews with sample data. The final app may
-              look different.
+              Screens are from the app in development, shown with sample data.
+              The final app may look different.
             </p>
           </div>
         </section>
@@ -263,7 +353,7 @@ export default function EnraPage() {
         {/* Privacy */}
         <section id="privacy" className="enra-section" aria-labelledby="privacy-title">
           <div className="enra-container">
-            <div className="enra-privacy enra-reveal">
+            <div className="enra-privacy" data-reveal>
               <div className="enra-privacy-copy">
                 <p className="enra-eyebrow">Private by default</p>
                 <h2 id="privacy-title" className="enra-h2">
@@ -301,7 +391,7 @@ export default function EnraPage() {
         {/* Cities */}
         <section id="cities" className="enra-section" aria-labelledby="cities-title">
           <div className="enra-container">
-            <div className="enra-section-head">
+            <div className="enra-section-head" data-reveal>
               <p className="enra-eyebrow">Launch cities</p>
               <h2 id="cities-title" className="enra-h2">
                 Starting in three music cities.
@@ -312,9 +402,17 @@ export default function EnraPage() {
               </p>
             </div>
             <ul className="enra-cities">
-              {cities.map((c) => (
-                <li key={c.name} className="enra-card enra-city enra-reveal">
-                  <span className="enra-pin" aria-hidden="true" />
+              {cities.map((c, i) => (
+                <li
+                  key={c.name}
+                  className="enra-card enra-city"
+                  data-reveal
+                  style={{ "--reveal-delay": `${i * 110}ms` } as React.CSSProperties}
+                >
+                  <span className="enra-pin" aria-hidden="true">
+                    <span className="enra-pin-ring" />
+                    <span className="enra-pin-ring enra-pin-ring-late" />
+                  </span>
                   <h3 className="enra-h3">{c.name}</h3>
                   <p className="enra-body-muted">{c.detail}</p>
                 </li>
@@ -326,8 +424,15 @@ export default function EnraPage() {
         {/* CTA */}
         <section className="enra-section enra-cta-section" aria-labelledby="cta-title">
           <div className="enra-container">
-            <div className="enra-cta enra-reveal">
+            <div className="enra-cta" data-reveal>
               <div className="enra-map-grid enra-map-grid-cta" aria-hidden="true" />
+              <Image
+                src={appIcon}
+                alt=""
+                width={88}
+                height={88}
+                className="enra-app-icon"
+              />
               <h2 id="cta-title" className="enra-h2">
                 Be there from the first show.
               </h2>
@@ -343,10 +448,12 @@ export default function EnraPage() {
         </section>
       </main>
 
+      <Reveal />
+
       <footer className="enra-footer">
         <div className="enra-container enra-footer-inner">
           <div>
-            <span className="enra-wordmark enra-wordmark-sm">enra</span>
+            <Image src={wordmark} alt="Enra" width={104} height={32} />
             <p className="enra-caption">
               © {new Date().getFullYear()} DevMizu LLC. Enra is built by DevMizu
               LLC.

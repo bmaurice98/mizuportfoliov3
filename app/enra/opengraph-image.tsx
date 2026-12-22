@@ -11,6 +11,10 @@ export default async function Image() {
     join(process.cwd(), "public/enra/screens/journey.png"),
   );
   const src = `data:image/png;base64,${screen.toString("base64")}`;
+  const mark = await readFile(
+    join(process.cwd(), "public/enra/brand/wordmark-afterglow.svg"),
+  );
+  const wordmark = `data:image/svg+xml;base64,${mark.toString("base64")}`;
 
   return new ImageResponse(
     (
@@ -39,25 +43,33 @@ export default async function Image() {
           }}
         />
         <div style={{ display: "flex", flexDirection: "column", width: 640 }}>
-          <div style={{ fontSize: 64, fontWeight: 700, letterSpacing: -2 }}>
-            enra
-          </div>
+          <img src={wordmark} width={260} height={80} alt="" />
           <div
             style={{
-              fontSize: 20,
-              color: "#B69CFF",
-              letterSpacing: 3,
-              marginTop: 8,
+              display: "flex",
+              alignItems: "center",
+              fontSize: 22,
+              color: "#F5F3EF",
+              letterSpacing: 1,
+              marginTop: 22,
             }}
           >
-            YOUR LIFE IN LIVE MUSIC
+            <div
+              style={{
+                width: 56,
+                height: 2,
+                marginRight: 16,
+                background: "linear-gradient(90deg, rgba(145,71,239,0), #9147EF, #E7DBFF)",
+              }}
+            />
+            Your life in live music
           </div>
           <div
             style={{
               fontSize: 60,
               fontWeight: 700,
               lineHeight: 1.1,
-              marginTop: 64,
+              marginTop: 48,
               letterSpacing: -1.5,
             }}
           >

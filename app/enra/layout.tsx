@@ -18,7 +18,13 @@ export const metadata: Metadata = {
   description,
   applicationName: "Enra",
   alternates: { canonical: "/enra" },
-  icons: { icon: "/enra/icon.svg" },
+  icons: {
+    icon: [
+      { url: "/enra/brand/favicon.svg", type: "image/svg+xml" },
+      { url: "/enra/brand/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: { url: "/enra/brand/apple-touch-icon.png", sizes: "180x180" },
+  },
   openGraph: {
     title,
     description,

@@ -20,6 +20,10 @@
   --enra-border: #343743;
   --enra-map: #222c32;
   --enra-road: #3c484f;
+  /* Brand System v1.3 decoration colors (gradient, Spotlight edge). Never text. */
+  --enra-lavender: #e7dbff;
+  --enra-brand-violet: #9147ef;
+  --enra-spotlight-edge: #7134c5;
 
   /* metrics */
   --enra-radius-12: 12px;
@@ -84,14 +88,35 @@ body:has(.enra) {
 
 /* ---------- type ---------- */
 
-.enra-wordmark {
-  font-size: 30px;
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 1;
+.enra-logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
 }
-.enra-wordmark-sm {
-  font-size: 24px;
+.enra-logo img,
+.enra-footer img {
+  display: block;
+  height: auto;
+}
+
+/* Brand tagline lockup: violet light rule, then the line. */
+.enra-tagline {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 18px 0 28px;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--enra-warm-white);
+}
+.enra-tagline::before {
+  content: "";
+  width: 48px;
+  height: 2px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, transparent, var(--enra-brand-violet), var(--enra-lavender));
 }
 
 .enra-eyebrow {
@@ -293,7 +318,10 @@ body:has(.enra) {
 
 .enra-hero {
   position: relative;
+  overflow: hidden;
+  isolation: isolate;
   padding: 72px 0 96px;
+  background: radial-gradient(ellipse at 40% 40%, #0d0a17 0%, var(--enra-ink) 70%);
 }
 .enra-hero-inner {
   position: relative;
@@ -317,12 +345,67 @@ body:has(.enra) {
   line-height: 18px;
   color: var(--enra-muted);
 }
-.enra-status-dot {
+
+.enra-hero-wordmark {
+  display: block;
+  width: min(240px, 60vw);
+  height: auto;
+}
+
+/* Spotlight: two lit arcs crossing the corners, from the brand artwork. */
+.enra-spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at -20vmax -40vmax,
+      transparent 48vmax,
+      rgb(113 52 197 / 0.24) 56vmax,
+      rgb(145 71 239 / 0.7) 61.6vmax,
+      var(--enra-lavender) 62vmax,
+      rgb(145 71 239 / 0.5) 62.4vmax,
+      rgb(113 52 197 / 0.16) 66vmax,
+      transparent 74vmax
+    ),
+    radial-gradient(
+      circle at calc(100% + 20vmax) calc(100% + 40vmax),
+      transparent 48vmax,
+      rgb(113 52 197 / 0.24) 56vmax,
+      rgb(145 71 239 / 0.7) 61.6vmax,
+      var(--enra-lavender) 62vmax,
+      rgb(145 71 239 / 0.5) 62.4vmax,
+      rgb(113 52 197 / 0.16) 66vmax,
+      transparent 74vmax
+    );
+  mask-image:
+    radial-gradient(circle at 4% 8%, #000 0%, transparent 30vmax),
+    radial-gradient(circle at 96% 92%, #000 0%, transparent 30vmax);
+  -webkit-mask-image:
+    radial-gradient(circle at 4% 8%, #000 0%, transparent 30vmax),
+    radial-gradient(circle at 96% 92%, #000 0%, transparent 30vmax);
+}
+
+/* ---------- pulses ---------- */
+
+/* Status dot: a mint light with a ring that breathes out. */
+.enra-pulse {
+  position: relative;
+  flex: none;
   width: 8px;
   height: 8px;
   border-radius: 50%;
+}
+.enra-pulse-mint {
   background: var(--enra-mint);
-  box-shadow: 0 0 0 4px rgba(120, 214, 176, 0.16);
+}
+.enra-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  opacity: 0.55;
 }
 
 .enra-hero-phones {
@@ -432,6 +515,119 @@ body:has(.enra) {
   height: 22px;
 }
 
+/* ---------- why ---------- */
+
+.enra-why-inner {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 64px;
+}
+.enra-why-body {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+  font-size: 17px;
+  line-height: 27px;
+  color: var(--enra-muted);
+}
+.enra-why-body p {
+  margin: 0;
+}
+.enra-signature {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 32px;
+}
+.enra-signature img {
+  width: 40px;
+  height: 40px;
+}
+.enra-signature-name {
+  margin: 0;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+}
+.enra-signature .enra-caption {
+  margin-top: 2px;
+}
+
+/* Scattered sources converging on Enra. */
+.enra-scatter {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+.enra-scatter::before {
+  content: "";
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(145, 71, 239, 0.28), transparent 70%);
+}
+.enra-scatter-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.enra-scatter-lines line {
+  stroke: rgba(182, 156, 255, 0.4);
+  stroke-width: 1.2;
+  stroke-dasharray: 2 5;
+  vector-effect: non-scaling-stroke;
+}
+.enra-scatter-chip {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--enra-border);
+  background: var(--enra-raised);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--enra-muted);
+  white-space: nowrap;
+}
+/* Sized against the graphic itself (not the image) so it stays centered. */
+.enra-scatter-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(84px, 26%, 112px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+.enra-scatter-core img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 26%;
+  box-shadow:
+    0 0 0 1px rgba(182, 156, 255, 0.35),
+    0 20px 60px -10px rgba(145, 71, 239, 0.6);
+}
+
+@media (max-width: 900px) {
+  .enra-why-inner {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .enra-scatter {
+    max-width: 360px;
+  }
+  .enra-scatter-chip {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+}
+
 /* ---------- features ---------- */
 
 .enra-features {
@@ -491,6 +687,8 @@ body:has(.enra) {
 }
 .enra-feature-pair {
   gap: 20px;
+  /* Don't stretch the first phone to the offset second phone's height. */
+  align-items: flex-start;
 }
 .enra-feature-pair .enra-phone {
   max-width: 250px;
@@ -618,7 +816,6 @@ body:has(.enra) {
   border-radius: 50%;
   border: 2px solid var(--enra-violet);
   background: var(--enra-violet-tint);
-  box-shadow: 0 0 0 6px rgba(182, 156, 255, 0.12);
 }
 .enra-pin::after {
   content: "";
@@ -626,6 +823,14 @@ body:has(.enra) {
   inset: 10px;
   border-radius: 50%;
   background: var(--enra-violet);
+}
+/* Two staggered rings radiate from the pin, like a live pin on the map. */
+.enra-pin-ring {
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid var(--enra-violet);
+  opacity: 0;
 }
 @media (max-width: 860px) {
   .enra-cities {
@@ -665,6 +870,14 @@ body:has(.enra) {
 .enra-cta .enra-btn {
   margin-top: 8px;
 }
+.enra-app-icon {
+  width: 88px;
+  height: 88px;
+  border-radius: 22px;
+  box-shadow:
+    0 0 0 1px rgba(182, 156, 255, 0.35),
+    0 18px 48px -12px rgba(145, 71, 239, 0.55);
+}
 .enra-map-grid-cta {
   mask-image: radial-gradient(ellipse 70% 90% at 50% 100%, #000 10%, transparent 70%);
   -webkit-mask-image: radial-gradient(ellipse 70% 90% at 50% 100%, #000 10%, transparent 70%);
@@ -675,6 +888,9 @@ body:has(.enra) {
 .enra-footer {
   border-top: 1px solid var(--enra-border);
   padding: 40px 0 56px;
+}
+.enra-footer .enra-caption {
+  margin-top: 12px;
 }
 .enra-footer-inner {
   display: flex;
@@ -703,14 +919,50 @@ body:has(.enra) {
     animation-delay: 140ms;
   }
 
-  /* Scroll reveal where the browser supports scroll-driven animations;
-     elsewhere content is simply visible. */
-  @supports (animation-timeline: view()) {
-    .enra-reveal {
-      animation: enra-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 40%;
-    }
+  /* Sections fade and ease up as they enter the viewport (see Reveal.tsx). */
+  .enra-page[data-reveal-ready] [data-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 700ms ease,
+      transform 800ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .enra-page[data-reveal-ready] [data-reveal][data-revealed] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .enra-pulse::after {
+    animation: enra-pulse 2s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+  }
+  .enra-pin-ring {
+    animation: enra-ring 2.4s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+  }
+  .enra-pin-ring-late {
+    animation-delay: 1.2s;
+  }
+  .enra-city:nth-child(2) .enra-pin-ring {
+    animation-delay: 0.4s;
+  }
+  .enra-city:nth-child(2) .enra-pin-ring-late {
+    animation-delay: 1.6s;
+  }
+  .enra-city:nth-child(3) .enra-pin-ring {
+    animation-delay: 0.8s;
+  }
+  .enra-city:nth-child(3) .enra-pin-ring-late {
+    animation-delay: 2s;
+  }
+  .enra-scatter-lines line {
+    animation: enra-flow 1.6s linear infinite;
+  }
+}
+
+/* Static fallback for the pin when motion is reduced. */
+@media (prefers-reduced-motion: reduce) {
+  .enra-pin {
+    box-shadow: 0 0 0 6px rgba(182, 156, 255, 0.12);
   }
 }
 
@@ -722,5 +974,34 @@ body:has(.enra) {
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+@keyframes enra-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+@keyframes enra-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+/* Dashes travel inward, toward Enra. */
+@keyframes enra-flow {
+  to {
+    stroke-dashoffset: -7;
   }
 }

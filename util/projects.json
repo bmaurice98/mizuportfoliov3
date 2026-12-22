@@ -1,4 +1,11 @@
 {
+  "Enra": {
+    "projectTitle": "Enra",
+    "projectDescription": "A map-first concert journal for iOS and Android. Log the shows you go to, keep the photos, ratings and notes that come with them, see every venue you've been to as a pin on your map, and discover upcoming shows nearby. Launching first in Los Angeles, New York & New Jersey, and Chicago.",
+    "projectTags": ["React Native", "Expo", "TypeScript", "Supabase", "PostGIS", "Mapbox"],
+    "projectLink": "/enra",
+    "projectImageUrl": "/enra/cover.png"
+  },
   "MizuMaiNichi": {
     "projectTitle": "MizuMaiNichi",
     "projectDescription": "Workflow application for scrobbling music recommendation based of my recent listenging history, playlists, and specific genre choices.  Built for the purpose of discovering new artists to share of my music pages.",
