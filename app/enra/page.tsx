@@ -91,7 +91,7 @@ const features = [
     body: "Every venue you've been to becomes a pin. Open Enra and see where live music has taken you, with lifetime counts of concerts, artists and venues right under your thumb.",
     points: ["One pin per venue, never per person", "Concerts, artists and venues at a glance"],
     screen: journey,
-    alt: "Enra My Journey screen: a map of Los Angeles with violet venue pins and a sheet showing 42 concerts, 22 artists and 20 venues.",
+    alt: "Enra My Journey screen: a map of Los Angeles with violet venue pins and a sheet showing 41 concerts, 21 artists and 19 venues.",
   },
   {
     eyebrow: "Log",
@@ -108,7 +108,7 @@ const features = [
     points: ["Year, artist and venue filters", "Photos follow each concert's privacy"],
     screen: journal,
     secondary: memory,
-    alt: "Enra Journal screen: 18 shows, 19 artists and 14 venues so far in 2026, a milestones card and shows listed by month.",
+    alt: "Enra Journal screen: 17 shows, 18 artists and 13 venues so far in 2026, a milestones card and shows listed by month.",
     secondaryAlt: "Enra concert memory for Velvet Meridian with Harbor Ghosts at The Lantern Room, with a rating, photos and notes.",
   },
   {
