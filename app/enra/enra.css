@@ -883,6 +883,156 @@ body:has(.enra) {
   -webkit-mask-image: radial-gradient(ellipse 70% 90% at 50% 100%, #000 10%, transparent 70%);
 }
 
+/* ---------- legal pages ---------- */
+
+.enra-text-link {
+  display: inline-block;
+  margin-top: 20px;
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 600;
+}
+.enra .enra-text-link,
+.enra .enra-legal-body a {
+  color: var(--enra-violet);
+  text-decoration: underline;
+  text-decoration-color: rgba(182, 156, 255, 0.4);
+  text-underline-offset: 3px;
+}
+.enra .enra-text-link:hover,
+.enra .enra-legal-body a:hover {
+  text-decoration-color: currentColor;
+}
+
+.enra-legal {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 680px);
+  gap: 56px 72px;
+  padding-top: 72px;
+  padding-bottom: 96px;
+}
+.enra-legal-head {
+  grid-column: 1 / -1;
+  max-width: 720px;
+}
+.enra-legal-date {
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--enra-muted);
+}
+.enra-legal-head .enra-lede {
+  max-width: none;
+}
+
+.enra-legal-toc {
+  position: sticky;
+  top: 100px;
+  align-self: start;
+}
+.enra-legal-toc ol {
+  margin: 0;
+  padding: 0 0 0 24px;
+  list-style: decimal;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--enra-muted);
+}
+.enra-legal-toc a {
+  display: block;
+  padding: 6px 0;
+}
+.enra-legal-toc a:hover {
+  color: var(--enra-warm-white);
+}
+
+.enra-legal-section {
+  margin-top: 56px;
+  /* Clear the sticky header when a contents link jumps here. */
+  scroll-margin-top: 92px;
+}
+#delete-account {
+  scroll-margin-top: 92px;
+}
+.enra-legal-section h2 {
+  margin: 0 0 16px;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.enra-legal-section p,
+.enra-legal-section ul,
+.enra-legal-section address {
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 26px;
+  font-style: normal;
+  color: #c9cbd3;
+}
+.enra-legal-section ul {
+  padding-left: 22px;
+  list-style: disc;
+}
+.enra-legal-section li + li {
+  margin-top: 8px;
+}
+.enra-legal-section li::marker {
+  color: var(--enra-tertiary);
+}
+.enra-legal-section strong {
+  font-weight: 600;
+  color: var(--enra-warm-white);
+}
+.enra-legal-section table {
+  width: 100%;
+  margin: 8px 0 24px;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 22px;
+  text-align: left;
+}
+.enra-legal-section th,
+.enra-legal-section td {
+  padding: 12px 16px 12px 0;
+  border-bottom: 1px solid var(--enra-border);
+  vertical-align: top;
+}
+.enra-legal-section td {
+  color: #c9cbd3;
+}
+.enra-legal-section th {
+  font-weight: 600;
+}
+.enra-legal-section th:first-child {
+  width: 36%;
+}
+.enra-legal-section thead th {
+  font-size: 13px;
+  color: var(--enra-muted);
+}
+
+/* A fact the policy still needs before it can be published. */
+.enra-blank {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: #ffd479;
+  color: var(--enra-ink);
+  font-weight: 600;
+}
+
+@media (max-width: 860px) {
+  .enra-legal {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    padding-top: 48px;
+    padding-bottom: 64px;
+  }
+  .enra-legal-toc {
+    position: static;
+  }
+}
+
 /* ---------- footer ---------- */
 
 .enra-footer {

@@ -365,6 +365,9 @@ export default function EnraPage() {
                   public profiles and no people search, so the only people who
                   see your shows are friends you&apos;ve added yourself.
                 </p>
+                <Link href="/enra/privacy" className="enra-text-link">
+                  Read the privacy policy
+                </Link>
               </div>
               <ul className="enra-privacy-list">
                 <li>
@@ -460,6 +463,7 @@ export default function EnraPage() {
             </p>
           </div>
           <nav aria-label="Footer" className="enra-footer-links">
+            <Link href="/enra/privacy">Privacy Policy</Link>
             <a href={EARLY_ACCESS_HREF}>Contact</a>
             <Link href="/">DevMizu</Link>
           </nav>
