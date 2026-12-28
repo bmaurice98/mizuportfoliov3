@@ -2,7 +2,7 @@ import {
   ContactAddress,
   ContactEmail,
   LegalPage,
-  legalMetadata,
+  pageMetadata,
   MINIMUM_AGE,
   type LegalSection,
 } from "../legal";
@@ -10,7 +10,7 @@ import {
 // The source text is docs/legal/Privacy_Policy.md in the DevMizu-LLC/Enra repo;
 // change both together.
 
-export const metadata = legalMetadata(
+export const metadata = pageMetadata(
   "Privacy Policy — Enra",
   "What information Enra collects, why, who it goes to, and the choices you have.",
   "/enra/privacy",

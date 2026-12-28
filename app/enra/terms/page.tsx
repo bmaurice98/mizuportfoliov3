@@ -3,7 +3,7 @@ import {
   ContactAddress,
   ContactEmail,
   LegalPage,
-  legalMetadata,
+  pageMetadata,
   MINIMUM_AGE,
   type LegalSection,
 } from "../legal";
@@ -11,7 +11,7 @@ import {
 // The source text is apps/website/terms/index.html in the DevMizu-LLC/Enra
 // repo; change both together.
 
-export const metadata = legalMetadata(
+export const metadata = pageMetadata(
   "Terms of Service — Enra",
   "The agreement between you and DevMizu LLC for using Enra.",
   "/enra/terms",

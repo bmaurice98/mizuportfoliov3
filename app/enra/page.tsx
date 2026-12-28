@@ -9,6 +9,7 @@ import venue from "@/public/enra/screens/venue.png";
 import wordmark from "@/public/enra/brand/wordmark-afterglow.svg";
 import symbol from "@/public/enra/brand/symbol-afterglow.svg";
 import appIcon from "@/public/enra/brand/icon-afterglow.svg";
+import { CONTACT_EMAIL } from "./legal";
 import { Reveal } from "./Reveal";
 
 // Placeholder home for Enra until it has its own domain. Screens are exports
@@ -16,8 +17,7 @@ import { Reveal } from "./Reveal";
 // Logo files are the redrawn Brand System v1.3 masters (Afterglow); the hero
 // uses the Spotlight treatment, as the brand guidelines ask for the website.
 
-const EARLY_ACCESS_HREF =
-  "mailto:brandon.maurice@devmizu.tech?subject=Enra%20early%20access";
+const EARLY_ACCESS_HREF = `mailto:${CONTACT_EMAIL}?subject=Enra%20early%20access`;
 
 function Phone({
   src,
@@ -463,6 +463,7 @@ export default function EnraPage() {
             </p>
           </div>
           <nav aria-label="Footer" className="enra-footer-links">
+            <Link href="/enra/support">Support</Link>
             <Link href="/enra/privacy">Privacy Policy</Link>
             <Link href="/enra/terms">Terms of Service</Link>
             <a href={EARLY_ACCESS_HREF}>Contact</a>
