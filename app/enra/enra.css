@@ -893,14 +893,16 @@ body:has(.enra) {
   font-weight: 600;
 }
 .enra .enra-text-link,
-.enra .enra-legal-body a {
+.enra .enra-legal-body a,
+.enra .enra-legal-head a {
   color: var(--enra-violet);
   text-decoration: underline;
   text-decoration-color: rgba(182, 156, 255, 0.4);
   text-underline-offset: 3px;
 }
 .enra .enra-text-link:hover,
-.enra .enra-legal-body a:hover {
+.enra .enra-legal-body a:hover,
+.enra .enra-legal-head a:hover {
   text-decoration-color: currentColor;
 }
 
@@ -950,6 +952,9 @@ body:has(.enra) {
   margin-top: 56px;
   /* Clear the sticky header when a contents link jumps here. */
   scroll-margin-top: 92px;
+}
+.enra-legal-section:first-child {
+  margin-top: 0;
 }
 #delete-account {
   scroll-margin-top: 92px;
@@ -1012,15 +1017,6 @@ body:has(.enra) {
   color: var(--enra-muted);
 }
 
-/* A fact the policy still needs before it can be published. */
-.enra-blank {
-  padding: 1px 6px;
-  border-radius: 6px;
-  background: #ffd479;
-  color: var(--enra-ink);
-  font-weight: 600;
-}
-
 @media (max-width: 860px) {
   .enra-legal {
     grid-template-columns: minmax(0, 1fr);
@@ -1051,7 +1047,9 @@ body:has(.enra) {
 }
 .enra-footer-links {
   display: flex;
-  gap: 24px;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  white-space: nowrap;
   font-size: 14px;
   color: var(--enra-muted);
 }
