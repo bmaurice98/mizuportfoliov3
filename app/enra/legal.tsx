@@ -8,7 +8,7 @@ import { EnraShell } from "./EnraShell";
 // The day the pages go live. Update it whenever either text changes.
 export const EFFECTIVE_DATE = "December 27, 2026";
 export const MINIMUM_AGE = 13;
-export const CONTACT_EMAIL = "brandon.maurice@devmizu.tech";
+export const CONTACT_EMAIL = "support@devmizu.tech";
 const MAILING_ADDRESS = "Los Angeles, CA";
 
 export function ContactEmail() {
