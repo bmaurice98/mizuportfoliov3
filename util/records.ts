@@ -79,6 +79,8 @@ export type ListeningView =
 export type Track = {
   id: string;
   title: string;
+  /** External site the track heading links to. */
+  href?: string;
   blocks: Block[];
   /** Which side of the record the track is on. Defaults to "A". */
   side?: Side;
@@ -397,6 +399,7 @@ export const RECORDS: RecordDef[] = [
       ...TIMELINE.map<Track>((entry) => ({
         id: entry.id,
         title: entry.company,
+        href: entry.url,
         side: "A",
         blocks: [{ type: "credit", entry }],
       })),
