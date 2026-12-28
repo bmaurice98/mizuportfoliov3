@@ -307,7 +307,13 @@ export function ListeningRoom({
                   {doubleSided ? `Side ${sideOf(t)} · ` : ""}Track {trackNo(record, i)}
                 </span>
                 <h3 id={`${record.id}-${t.id}`} className="rs-track-title">
-                  {t.title}
+                  {t.href ? (
+                    <a href={t.href} target="_blank" rel="noreferrer">
+                      {t.title} <Icon name="arrow_outward" />
+                    </a>
+                  ) : (
+                    t.title
+                  )}
                 </h3>
               </header>
               <TrackBlocks blocks={t.blocks} />

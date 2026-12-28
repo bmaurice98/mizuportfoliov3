@@ -27,6 +27,8 @@ export type TimelineEntry = {
   id: string;
   role: string;
   company: string;
+  /** The live site; when set, the session title links to it. */
+  url?: string;
   period: {
     start: { iso: string; label: string };
     end?: { iso: string; label: string };
@@ -42,6 +44,7 @@ export const TIMELINE: TimelineEntry[] = [
     id: "velvet-isles",
     role: "Full-Stack Engineer",
     company: "Velvet Isles",
+    url: "https://velvetisles.com",
     period: {
       start: { iso: "2026-05", label: "May 2026" },
     },
@@ -83,6 +86,7 @@ export const TIMELINE: TimelineEntry[] = [
     id: "maison-matho",
     role: "Full-Stack Engineer",
     company: "Maison Matho",
+    url: "https://maisonmatho.com",
     period: {
       start: { iso: "2026-04", label: "April 2026" },
     },
@@ -118,6 +122,7 @@ export const TIMELINE: TimelineEntry[] = [
     id: "benduka-arts",
     role: "Full-Stack Engineer",
     company: "Benduka Arts",
+    url: "https://bendukaarts.com",
     period: {
       start: { iso: "2022", label: "2022" },
       end: { iso: "2024", label: "2024" },

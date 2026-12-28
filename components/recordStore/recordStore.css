@@ -1360,6 +1360,22 @@
   line-height: 1.1;
   letter-spacing: -0.015em;
 }
+.rs-track-title a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--rs-accent) 60%, transparent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.16em;
+  transition: color 0.2s;
+}
+.rs-track-title a:hover {
+  color: var(--rs-accent);
+}
+.rs-track-title .material-symbols-outlined {
+  display: inline-block;
+  font-size: 0.7em;
+  color: var(--rs-accent);
+}
 
 /* content blocks */
 .rs-blocks {
