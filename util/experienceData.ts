@@ -39,12 +39,52 @@ export type TimelineEntry = {
 
 export const TIMELINE: TimelineEntry[] = [
   {
+    id: "velvet-isles",
+    role: "Full-Stack Engineer",
+    company: "Velvet Isles",
+    period: {
+      start: { iso: "2026-05", label: "May 2026" },
+    },
+    featured: true,
+    summary:
+      "Building the online store and back office for a Los Angeles importer of Comoros vanilla and spices: a retail storefront with Stripe checkout, a wholesale channel for trade buyers, and an admin panel on its own subdomain for running inventory, orders and inquiries.",
+    tags: ["Next.js", "Supabase", "Stripe", "TypeScript"],
+    detail: {
+      overview:
+        "An e-commerce storefront, wholesale channel and admin back office for a vanilla and spice importer.",
+      sections: [
+        {
+          heading: "Responsibilities",
+          list: [
+            "Built the storefront: category and product pages, live search, cart and moderated reviews",
+            "Implemented Stripe Checkout for guests and members, with prices and stock re-checked on the server and webhook-driven order fulfillment",
+            "Created a wholesale flow with account applications, tiered pricing and order requests",
+            "Built a role-gated admin panel for inventory, orders, users and inquiries, with an audit log for stock changes",
+            "Set up transactional email with Resend, error monitoring with Sentry, and unit and end-to-end tests",
+          ],
+        },
+      ],
+      technologies: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Supabase",
+        "PostgreSQL",
+        "Stripe",
+        "Resend",
+        "Sentry",
+        "Playwright",
+        "Vercel",
+      ],
+    },
+  },
+  {
     id: "maison-matho",
     role: "Full-Stack Engineer",
     company: "Maison Matho",
     period: {
       start: { iso: "2026-04", label: "April 2026" },
-      end: { iso: "2027-06", label: "June 2027" },
     },
     featured: true,
     summary:
