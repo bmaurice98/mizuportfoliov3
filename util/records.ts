@@ -380,7 +380,7 @@ export const RECORDS: RecordDef[] = [
     title: "Session Work",
     artist: ARTIST,
     catalog: "DMZ-003",
-    year: "2022–27",
+    year: "2022–26",
     divider: "Releases",
     format: "LP",
     description:
