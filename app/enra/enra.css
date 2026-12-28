@@ -893,7 +893,7 @@ body:has(.enra) {
   font-weight: 600;
 }
 .enra .enra-text-link,
-.enra .enra-legal-body a,
+.enra .enra-legal-body a:not(.enra-btn),
 .enra .enra-legal-head a {
   color: var(--enra-violet);
   text-decoration: underline;
@@ -901,7 +901,7 @@ body:has(.enra) {
   text-underline-offset: 3px;
 }
 .enra .enra-text-link:hover,
-.enra .enra-legal-body a:hover,
+.enra .enra-legal-body a:not(.enra-btn):hover,
 .enra .enra-legal-head a:hover {
   text-decoration-color: currentColor;
 }
@@ -940,6 +940,14 @@ body:has(.enra) {
   line-height: 20px;
   color: var(--enra-muted);
 }
+.enra-legal-toc ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--enra-muted);
+}
 .enra-legal-toc a {
   display: block;
   padding: 6px 0;
@@ -952,6 +960,18 @@ body:has(.enra) {
   margin-top: 56px;
   /* Clear the sticky header when a contents link jumps here. */
   scroll-margin-top: 92px;
+}
+.enra-question {
+  scroll-margin-top: 92px;
+}
+.enra-question + .enra-question {
+  margin-top: 28px;
+}
+.enra-question h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  line-height: 26px;
+  font-weight: 600;
 }
 .enra-legal-section:first-child {
   margin-top: 0;

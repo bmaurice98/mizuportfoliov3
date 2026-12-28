@@ -463,6 +463,7 @@ export default function EnraPage() {
             </p>
           </div>
           <nav aria-label="Footer" className="enra-footer-links">
+            <Link href="/enra/support">Support</Link>
             <Link href="/enra/privacy">Privacy Policy</Link>
             <Link href="/enra/terms">Terms of Service</Link>
             <a href={EARLY_ACCESS_HREF}>Contact</a>

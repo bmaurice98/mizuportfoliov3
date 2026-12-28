@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import wordmark from "@/public/enra/brand/wordmark-afterglow.svg";
+import { EnraShell } from "./EnraShell";
 
 // Shared by Enra's privacy policy and terms: the facts both state, the page
-// metadata and the layout. The app's sign-in screen and the store listings
+// metadata and the layout. Support uses the contact email and metadata. The app's sign-in screen and the store listings
 // link to these pages, so keep their URLs stable.
 
 // The day the pages go live. Update it whenever either text changes.
 export const EFFECTIVE_DATE = "December 27, 2026";
 export const MINIMUM_AGE = 13;
-const CONTACT_EMAIL = "brandon.maurice@devmizu.tech";
+export const CONTACT_EMAIL = "brandon.maurice@devmizu.tech";
 const MAILING_ADDRESS = "Los Angeles, CA";
 
 export function ContactEmail() {
@@ -29,7 +27,7 @@ export function ContactAddress() {
   );
 }
 
-export function legalMetadata(
+export function pageMetadata(
   title: string,
   description: string,
   url: string,
@@ -66,19 +64,7 @@ export function LegalPage({
   sections: LegalSection[];
 }) {
   return (
-    <div className="enra-page">
-      <a className="enra-skip" href="#main">
-        Skip to content
-      </a>
-
-      <header className="enra-header">
-        <div className="enra-container enra-header-inner">
-          <Link href="/enra" className="enra-logo" aria-label="Enra home">
-            <Image src={wordmark} alt="" width={120} height={37} priority />
-          </Link>
-        </div>
-      </header>
-
+    <EnraShell>
       <main id="main" className="enra-container enra-legal">
         <div className="enra-legal-head">
           <h1 className="enra-h2">{title}</h1>
@@ -113,24 +99,6 @@ export function LegalPage({
           ))}
         </div>
       </main>
-
-      <footer className="enra-footer">
-        <div className="enra-container enra-footer-inner">
-          <div>
-            <Image src={wordmark} alt="Enra" width={120} height={37} />
-            <p className="enra-caption">
-              © {new Date().getFullYear()} DevMizu LLC. Enra is built by DevMizu
-              LLC.
-            </p>
-          </div>
-          <nav aria-label="Footer" className="enra-footer-links">
-            <Link href="/enra">Enra</Link>
-            <Link href="/enra/privacy">Privacy Policy</Link>
-            <Link href="/enra/terms">Terms of Service</Link>
-            <Link href="/">DevMizu</Link>
-          </nav>
-        </div>
-      </footer>
-    </div>
+    </EnraShell>
   );
 }
