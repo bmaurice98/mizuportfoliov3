@@ -59,6 +59,13 @@ const sections: LegalSection[] = [
           and you can change it per log.
         </p>
         <p>
+          <strong>Venue locations.</strong> If Enra has no location for a venue
+          you logged, you can add one by typing its address or marking it on a
+          map. We save the point, and the address if you typed one, to your
+          account so your shows there appear on your map. Only you can see it.
+          You can change or remove it at any time.
+        </p>
+        <p>
           <strong>Photos.</strong> Photos you choose from your photo library to
           attach to a log. Enra only reads the photos you pick. A photo is
           visible to the same people as the log it belongs to.
@@ -145,6 +152,15 @@ const sections: LegalSection[] = [
           data from Mapbox, which, like any web server, receives your device’s
           IP address and the area being shown. We have turned off the optional
           usage and location reporting built into Mapbox’s map software.
+        </p>
+        <p>
+          <strong>Address lookup.</strong> When you tap Find address, your phone
+          sends the address you typed to its own address service, from Apple on
+          iPhone or Google on Android, to find the point on the map. Their
+          privacy policies apply to that lookup. We do not send them your Enra
+          account details. Android asks for location access before it can look
+          up an address, but Enra does not read your position to do it. You can
+          mark the venue on the map instead.
         </p>
         <p>
           <strong>Camera.</strong> Enra uses the camera only to scan a friend’s
@@ -251,6 +267,10 @@ const sections: LegalSection[] = [
           </tbody>
         </table>
         <p>
+          If you look up a venue’s address, Apple or Google also receives that
+          address, as described in section 3.
+        </p>
+        <p>
           <strong>Show listings.</strong> Show, artist and venue listings come
           from event data providers, currently JamBase. We may change providers,
           and we will update this policy if we do. Our servers fetch those
@@ -282,7 +302,9 @@ const sections: LegalSection[] = [
     body: (
       <ul>
         <li>
-          <strong>Account, profile, logs, photos and in-app feedback:</strong>{" "}
+          <strong>
+            Account, profile, logs, photos, venue locations and in-app feedback:
+          </strong>{" "}
           for as long as you have an account. See{" "}
           <a href="#your-choices">section 7</a> for what happens when you delete
           it. In-app feedback is also emailed to us, and we may keep that email
@@ -315,8 +337,9 @@ const sections: LegalSection[] = [
       <>
         <p>
           <strong>Export.</strong> In the app, go to Profile, then Export your
-          data. We email you a link to a copy of your logs, milestones and
-          friends list. Photos are available as a separate download.
+          data. We email you a link to a copy of your logs, venue locations,
+          milestones and friends list. The copy lists your photos but does not
+          include the photo files. To get those, email <ContactEmail />.
         </p>
         <p>
           <strong>Edit.</strong> You can change your profile and your logs, and
@@ -326,9 +349,9 @@ const sections: LegalSection[] = [
           <strong>Delete.</strong> In the app, go to Profile, then Delete
           account. Your account is hidden from friends right away. You then have
           30 days to change your mind: signing back in during that time restores
-          the account. After 30 days, your account, profile, logs, photos and
-          friend connections are permanently deleted. Copies in backups expire
-          as described in <a href="#retention">section 6</a>.
+          the account. After 30 days, your account, profile, logs, photos, venue
+          locations and friend connections are permanently deleted. Copies in
+          backups expire as described in <a href="#retention">section 6</a>.
         </p>
         <p>
           <strong>Permissions and notifications.</strong> You can turn location,

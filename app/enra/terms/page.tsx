@@ -202,9 +202,9 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          You can request an export of your data from Profile. Photos are a
-          separate download. The Privacy Policy describes what the export
-          includes.
+          You can request an export of your data from Profile. The export lists
+          your photos but does not include the photo files. The Privacy Policy
+          describes what the export includes and how to get those files.
         </p>
         <p>
           You can delete your account from Profile. Deletion starts a 30-day
