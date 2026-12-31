@@ -9,7 +9,7 @@ export const APP_ID = "tech.devmizu.enra";
 export const LINK_PATH = "/enra/connect/";
 
 // The team that signs the iPhone app (Apple Developer, Membership details).
-export const APPLE_TEAM_ID = "TODO";
+export const APPLE_TEAM_ID = "6NRMAU4M9T";
 
 // Google Play signs the Android app again with its own key, so these are the
 // "App signing key" certificates in Play Console (read Dec 30, 2026), not the
