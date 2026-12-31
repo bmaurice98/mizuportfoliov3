@@ -66,9 +66,13 @@ const sections: LegalSection[] = [
           You can change or remove it at any time.
         </p>
         <p>
-          <strong>Photos.</strong> Photos you choose from your photo library to
-          attach to a log. Enra only reads the photos you pick. A photo is
-          visible to the same people as the log it belongs to.
+          <strong>Photos and videos.</strong> Photos and videos you choose from
+          your photo library to attach to a log. Enra only reads the ones you
+          pick. Videos can be up to 60 seconds long. The app makes a smaller
+          copy on your phone and uploads that copy with a still picture from it.
+          The original video is not uploaded, and the place where it was filmed
+          is left out of the copy. A photo or video is visible to the same
+          people as the log it belongs to.
         </p>
         <p>
           <strong>Friends.</strong> The friend requests you send, accept and
@@ -168,7 +172,8 @@ const sections: LegalSection[] = [
         </p>
         <p>
           <strong>Photo library.</strong> Enra uses the photo library only when
-          you pick a photo to add to a log or to your profile.
+          you pick a photo or video to add to a log, or a photo for your
+          profile.
         </p>
         <p>
           <strong>Calendar.</strong> Enra does not read your calendar and does
@@ -192,8 +197,8 @@ const sections: LegalSection[] = [
         <ul>
           <li>run your account and sign you in;</li>
           <li>
-            save your logs and photos, and show them to you and to the friends
-            you choose;
+            save your logs, photos and videos, and show them to you and to the
+            friends you choose;
           </li>
           <li>
             connect you with friends and send the notifications you allow;
@@ -303,7 +308,8 @@ const sections: LegalSection[] = [
       <ul>
         <li>
           <strong>
-            Account, profile, logs, photos, venue locations and in-app feedback:
+            Account, profile, logs, photos, videos, venue locations and in-app
+            feedback:
           </strong>{" "}
           for as long as you have an account. See{" "}
           <a href="#your-choices">section 7</a> for what happens when you delete
@@ -338,8 +344,8 @@ const sections: LegalSection[] = [
         <p>
           <strong>Export.</strong> In the app, go to Profile, then Export your
           data. We email you a link to a copy of your logs, venue locations,
-          milestones and friends list. The copy lists your photos but does not
-          include the photo files. To get those, email <ContactEmail />.
+          milestones and friends list. The copy lists your photos and videos but
+          does not include the files. To get those, email <ContactEmail />.
         </p>
         <p>
           <strong>Edit.</strong> You can change your profile and your logs, and
@@ -349,9 +355,10 @@ const sections: LegalSection[] = [
           <strong>Delete.</strong> In the app, go to Profile, then Delete
           account. Your account is hidden from friends right away. You then have
           30 days to change your mind: signing back in during that time restores
-          the account. After 30 days, your account, profile, logs, photos, venue
-          locations and friend connections are permanently deleted. Copies in
-          backups expire as described in <a href="#retention">section 6</a>.
+          the account. After 30 days, your account, profile, logs, photos,
+          videos, venue locations and friend connections are permanently
+          deleted. Copies in backups expire as described in{" "}
+          <a href="#retention">section 6</a>.
         </p>
         <p>
           <strong>Permissions and notifications.</strong> You can turn location,
@@ -392,7 +399,7 @@ const sections: LegalSection[] = [
           Information moves between the app and our servers only over encrypted
           connections (HTTPS). Access to your data on our servers is limited by
           database rules, so other users can read only what you have shared with
-          them. Photos are served through short-lived links.
+          them. Photos and videos are served through short-lived links.
         </p>
         <p>
           Sign-in tokens on your phone are kept in the device’s secure storage.
@@ -465,10 +472,10 @@ export default function EnraPrivacyPage() {
       intro={
         <p className="enra-lede">
           Enra is a concert journal. You log the shows you go to, keep photos
-          with them, and share them with friends if you choose. Enra is made by
-          DevMizu LLC (“DevMizu”, “we”, “us”). This policy explains what
-          information Enra collects, why, who it goes to, and the choices you
-          have.
+          and videos with them, and share them with friends if you choose. Enra
+          is made by DevMizu LLC (“DevMizu”, “we”, “us”). This policy explains
+          what information Enra collects, why, who it goes to, and the choices
+          you have.
         </p>
       }
       summary={
