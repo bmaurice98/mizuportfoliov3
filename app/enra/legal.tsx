@@ -6,7 +6,7 @@ import { EnraShell } from "./EnraShell";
 // link to these pages, so keep their URLs stable.
 
 // The day the pages go live. Update it whenever either text changes.
-export const EFFECTIVE_DATE = "December 28, 2026";
+export const EFFECTIVE_DATE = "December 31, 2026";
 export const MINIMUM_AGE = 13;
 export const CONTACT_EMAIL = "support@devmizu.tech";
 const MAILING_ADDRESS = "Los Angeles, CA";
