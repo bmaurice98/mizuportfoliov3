@@ -416,12 +416,21 @@ const sections: LegalSection[] = [
     id: "children",
     title: "Children",
     body: (
-      <p>
-        Enra is not meant for children under {MINIMUM_AGE}, and we do not
-        knowingly collect personal information from them. If you believe a child
-        under {MINIMUM_AGE} has an account, email <ContactEmail /> and we will
-        delete it.
-      </p>
+      <>
+        <p>
+          Enra is not meant for children under {MINIMUM_AGE}, and we do not
+          knowingly collect personal information from them. If you believe a
+          child under {MINIMUM_AGE} has an account, email <ContactEmail /> and
+          we will delete it.
+        </p>
+        <p>
+          Where the law asks apps to, Enra asks your phone for your age range
+          when you open the app without an account. Your phone may ask you first
+          whether to share it. We use the answer only to stop children under{" "}
+          {MINIMUM_AGE} from making an account. The result stays on your phone;
+          we do not send it to our servers or share it with anyone.
+        </p>
+      </>
     ),
   },
   {
