@@ -99,6 +99,12 @@ const sections: LegalSection[] = [
           with your account, the app version and your device type (iOS or
           Android), so we can follow up and fix problems.
         </p>
+        <p>
+          <strong>Reports.</strong> If you report a person or a concert, we keep
+          who you reported, the concert if there is one, the reason and anything
+          you add. The report is emailed to us, and we use it to review what
+          happened. We do not tell the person you reported.
+        </p>
       </>
     ),
   },
