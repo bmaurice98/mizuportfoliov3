@@ -75,6 +75,12 @@ const sections: LegalSection[] = [
           people as the log it belongs to.
         </p>
         <p>
+          <strong>Venue photos.</strong> If a venue has no image, you can send
+          us a photo of it. We review it, and if we use it, everyone on Enra can
+          see it, including people who are not signed in. It is shown without
+          your name. The app leaves out the place where it was taken.
+        </p>
+        <p>
           <strong>Friends.</strong> The friend requests you send, accept and
           decline, and the people you block. Friend connections are mutual:
           someone becomes your friend only when both of you agree.
@@ -178,8 +184,8 @@ const sections: LegalSection[] = [
         </p>
         <p>
           <strong>Photo library.</strong> Enra uses the photo library only when
-          you pick a photo or video to add to a log, or a photo for your
-          profile.
+          you pick a photo or video to add to a log, a photo for your profile,
+          or a photo of a venue that you choose to send us.
         </p>
         <p>
           <strong>Calendar.</strong> Enra does not read your calendar and does

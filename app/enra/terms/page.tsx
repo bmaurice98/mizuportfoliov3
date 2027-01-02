@@ -114,6 +114,10 @@ const sections: LegalSection[] = [
           for a single photo. Profile details are visible to your friends and to
           people you connect with.
         </p>
+        <p>
+          If you send us a photo of a venue, you allow us to show it to everyone
+          who uses Enra, until you delete your account or ask us to remove it.
+        </p>
         <p>You confirm that:</p>
         <ul>
           <li>
